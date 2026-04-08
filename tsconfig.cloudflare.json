@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "worker-configuration.d.ts",
+    ".react-router/types/**/*",
+    "src/**/*"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "declarationDir": ".tsbuild/cloudflare",
+    "target": "ES2022",
+    "module": "ES2022",
+    "jsx": "react-jsx",
+    "paths": { "~/*": ["./src/*"] },
+    "moduleResolution": "bundler",
+    "lib": ["DOM", "ES2022"],
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "rootDirs": [".", "./.react-router/types"]
+  }
+}

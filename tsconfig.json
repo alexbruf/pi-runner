@@ -1,0 +1,15 @@
+{
+  "references": [
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.cloudflare.json" }
+  ],
+  "files": [],
+  "compilerOptions": {
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "paths": { "~/*": ["./src/*"] },
+    "rootDirs": [".", "./.react-router/types"]
+  }
+}

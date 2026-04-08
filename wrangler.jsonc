@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pi-runner",
+  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_date": "2025-04-04",
+  "main": "./src/workers/app.ts",
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "enable_containers": false
+  },
+  "containers": [
+    {
+      "class_name": "Sandbox",
+      "image": "./sandbox/Dockerfile",
+      "instance_type": "lite",
+      "max_instances": 50
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "Sandbox",
+        "class_name": "Sandbox"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["Sandbox"]
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "APP_DB",
+      "database_name": "pi-runner-db",
+      // Create with: bunx wrangler d1 create pi-runner-db
+      // Then paste the ID here:
+      "database_id": "local"
+    }
+  ]
+}
